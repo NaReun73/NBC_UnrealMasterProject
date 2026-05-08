@@ -16,21 +16,13 @@ ATraceShotgunTest::ATraceShotgunTest()
 void ATraceShotgunTest::BeginPlay()
 {
 	Super::BeginPlay();
-
-	OriginalLocation = GetActorLocation();
-
-	FireShotgun();
-
 }
 
 void ATraceShotgunTest::FireShotgun()
 {
 	RecoilOffset = 20.0f;
 
-	for (int i = 0; i < PelletCount; i++)
-	{
-		StartSingleTrace();
-	}
+	StartSingleTrace();
 }
 
 // Called every frame
@@ -52,7 +44,6 @@ void ATraceShotgunTest::Tick(float DeltaTime)
 void ATraceShotgunTest::StartSingleTrace()
 {
 	FHitResult HitResult;
-	//TArray<FHitResult> HitResult;
 
 	TArray<AActor*> ActorsToIgnore;
 	ActorsToIgnore.Add(this);
